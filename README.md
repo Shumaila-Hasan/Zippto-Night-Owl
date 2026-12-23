@@ -31,3 +31,12 @@ WHERE status = 'DELIVERED';
 | 10 | Duplicate rows removed | **3,702** | [Q10](sql/m3_queries.sql) |
 | 11 | Raw rows with UTC timestamps | **102,224** | [Q11](sql/m3_queries.sql) |
 | 12 | Night orders per user, free vs control, lift | **0.7467 vs 0.6501, lift 14.86%** | [Q12](sql/m3_queries.sql) |
+
+
+
+zippto-night-owl/
+├── README.md                  (what the project is, how to run it, links to the report and dashboard)
+├── answers.md                 (the table above)
+├── sql/m3_queries.sql         (all 12 queries, each with its answer as a comment)
+├── notebooks/                 (cleaning and analysis notebooks)
+└── outputs/                   (cleaning_log.csv, m2_buildup.csv, and similar)
