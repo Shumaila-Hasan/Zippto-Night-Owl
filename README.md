@@ -255,7 +255,6 @@ Margin is compared before the fixed store cost, which does not depend on the gro
 
 Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -28 points has a 95% CI of -36.7 to -20.8. A user-week regression with standard errors clustered by user gives a significant downward trend in the effect (-0.0034 orders per user per week, p < 0.001).
 
-![Free-delivery lift by week](m4_novelty_chart.png)
 
 ### What free delivery costs
 
@@ -342,17 +341,10 @@ Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -2
 
 ## M6. CFO memo
 
-A one-page memo with the decision, three pieces of evidence and the risks: [`report/M6_CFO_memo.pdf`](report/M6_CFO_memo.pdf)
+A one-page memo with the decision, three pieces of evidence and the risks:
 
 **Decision:** end the free night-delivery offer now, keep night service running, and do not expand it until a night store can reach about 47 orders a night. Review Gurugram and Hyderabad first.
 
-## M7. AI judgment
-
-Where AI helped, how I checked it, and where it was wrong: [`report/M7_AI_judgment.pdf`](report/M7_AI_judgment.pdf)
-
-**Summary:** AI was used for planning, code drafts and explanations. Every result was re-counted from raw data and matched across pandas, SQL and Power BI. The clearest AI error was reading night on-time % as better service, when night orders actually promise 15 minutes against 10 for day, and night deliveries are slower.
-
----
 
 ## Bonus
 
