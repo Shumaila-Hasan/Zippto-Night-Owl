@@ -72,7 +72,7 @@ Raw `orders.csv` has **340,249 rows**. Every issue, the rows it affected and the
 | Packaging | 7.00 | 7.00 | 0.00 |
 | Night store cost | 0.00 | 70.23 | +70.23 |
 | **Contribution margin** | **97.17** | **-21.52** | **-118.69** |
-| Orders | 144,383 | 29,343 | |
+| Orders | 144,383 | 29,343 |115040 |
 
 ### Margin per order by hour band
 
