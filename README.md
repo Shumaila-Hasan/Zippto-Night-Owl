@@ -120,3 +120,93 @@ Raw `orders.csv` has **340,249 rows**. Every issue, the rows it affected and the
 - The cause is volume. Each store needs about **47 orders a night** (₹2,300 ÷ about ₹49 earned per order before store cost). Bengaluru is close at 45, while Gurugram and Hyderabad get about half.
 
 ---
+
+## M3. The 12 questions
+
+Queries are in [`sql/zippto_12_questions.sql`](sql/zippto_12_questions.sql) (PostgreSQL). Answers use cleaned, delivered orders. "Since launch" means orders on or after 28 Sep 2026 00:00 IST.
+
+### Answer table
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Delivered orders after cleaning (all 16 weeks) | **316,981** |
+| 2 | Net GMV by city since launch, ranked | 1. Bengaluru **₹3,21,23,772** · 2. Mumbai **₹2,91,64,027** · 3. Gurugram **₹1,70,17,373** · 4. Hyderabad **₹1,68,15,853** |
+| 3 | Night share of orders since launch | **16.89%** (29,343 of 173,726) |
+| 4 | Average order value (GMV) | Night **₹475.08** · Day **₹575.30** |
+| 5 | On-time % (delivered within the promised minutes) | Night **80.31%** · Day **66.58%** (see note) |
+| 6 | Contribution margin per order | Night **-₹21.52** · Day **+₹97.17** |
+| 7 | City with the most negative margin per night order | **Hyderabad (-₹52.14)** |
+| 8 | Night repeat rate (customers with a night order who placed 2+ night orders) | **85.72%** (7,687 of 8,968) |
+| 9 | Refund rate (refunded GMV as % of GMV) | Night **2.72%** · Day **1.81%** |
+| 10 | Duplicate order rows removed | **3,702** |
+| 11 | Raw rows with UTC timestamps | **102,224** |
+| 12 | Night orders per assigned user: free delivery vs control | **0.7467** vs **0.6501**, lift **+14.85%** |
+
+### Query outputs
+
+**Q2. Net GMV by city since launch** (net GMV = GMV − refunds, total ₹9,51,21,024)
+
+| Rank | City | Net GMV (₹) |
+|---|---|---|
+| 1 | Bengaluru | 3,21,23,772 |
+| 2 | Mumbai | 2,91,64,027 |
+| 3 | Gurugram | 1,70,17,373 |
+| 4 | Hyderabad | 1,68,15,853 |
+
+**Q4 and Q5. AOV and on-time %**
+
+| Order type | Orders | Avg order value (₹) | On-time orders | On-time % |
+|---|---|---|---|---|
+| Night | 29,343 | 475.08 | 23,566 | 80.31 |
+| Day | 144,383 | 575.30 | 96,136 | 66.58 |
+
+**Q6. Contribution margin per order** (night store cost is the fixed ₹20,60,800)
+
+| Order type | Orders | Net revenue (₹) | Rider cost (₹) | Packaging (₹) | Store cost (₹) | Margin per order (₹) |
+|---|---|---|---|---|---|---|
+| Night | 29,343 | 33,36,582 | 17,01,894 | 2,05,401 | 20,60,800 | **-21.52** |
+| Day | 144,383 | 2,00,67,265 | 50,26,270 | 10,10,681 | 0 | **97.17** |
+
+**Q7. Margin per night order by city**
+
+| City | Night stores | Night orders | Margin before store cost (₹) | Store cost (₹) | Margin per night order (₹) |
+|---|---|---|---|---|---|
+| **Hyderabad** | 4 | 5,061 | 2,51,304 | 5,15,200 | **-52.14** |
+| Gurugram | 4 | 5,239 | 2,49,820 | 5,15,200 | -50.65 |
+| Mumbai | 4 | 8,973 | 4,30,778 | 5,15,200 | -9.41 |
+| Bengaluru | 4 | 10,070 | 4,97,384 | 5,15,200 | -1.77 |
+
+**Q8. Night repeat rate**
+
+| Night customers | Repeat customers (2+ night orders) | Night repeat rate |
+|---|---|---|
+| 8,968 | 7,687 | **85.72%** |
+
+**Q9. Refund rate**
+
+| Order type | Orders | Refunded orders | GMV (₹) | Refunded GMV (₹) | Refund rate |
+|---|---|---|---|---|---|
+| Night | 29,343 | 1,357 | 1,39,40,154 | 3,78,998 | **2.72%** |
+| Day | 144,383 | 4,320 | 8,30,63,651 | 15,03,783 | **1.81%** |
+
+**Q10 and Q11. Duplicates and UTC rows**
+
+| Raw rows | Unique order IDs | Duplicate rows removed | Raw rows in UTC |
+|---|---|---|---|
+| 340,249 | 336,547 | **3,702** | **102,224** |
+
+**Q12. Night orders per assigned user**
+
+| Group | Assigned users | Night orders | Night orders per user |
+|---|---|---|---|
+| Free delivery | 21,098 | 15,754 | **0.7467** |
+| Control | 20,902 | 13,589 | **0.6501** |
+| **Lift** | | | **+14.85%** |
+
+**Note on Q5:** night orders promise **15 minutes** and day orders promise **10**. Night is on time against a looser promise, and night deliveries are actually slower (12.5 vs 9.1 minutes on average; 28% arrive within 10 minutes against 67% for day). On-time % is therefore not evidence that night service is better.
+
+**Note on Q8:** "2 or more" counts **night** orders. If it counted any orders, the rate would be 97.97%, which says little.
+
+**Note on Q12:** the denominator is all assigned users, including people who never ordered at night.
+
+---
