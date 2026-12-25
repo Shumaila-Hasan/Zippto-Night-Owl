@@ -12,16 +12,6 @@ Zippto, a 10-minute grocery app, launched midnight-to-4 AM delivery in 4 cities 
 | **Did free delivery help?** | **No.** Night orders per user rose **+14.9%**, but conversion did not change, margin per user fell **₹12.48 (-31%)**, and the lift faded from **+36.5% (week 1) to about 0% (week 8)**. |
 | **Recommendation** | **End the free night-delivery offer, keep night service but do not expand it**, and review stores below about 47 orders a night, starting with Gurugram and Hyderabad. |
 
-## Deliverables
-
-| Requirement | Where |
-|---|---|
-| Live dashboard (Power BI) | **[ADD DASHBOARD LINK]** |
-| Report | **[ADD REPORT LINK]** |
-| M6 CFO memo (1 page) | `report/M6_CFO_memo.pdf` · **[ADD LINK]** |
-| M7 AI judgment | `report/M7_AI_judgment.pdf` · **[ADD LINK]** |
-| M1 + M4 notebook | `01_cleaning_and_experiment.ipynb` |
-| M2 + M3 SQL | `sql/` |
 
 
 ## Repository structure
@@ -123,7 +113,7 @@ Raw `orders.csv` has **340,249 rows**. Every issue, the rows it affected and the
 
 ## M3. The 12 questions
 
-Queries are in [`sql/zippto_12_questions.sql`](sql/zippto_12_questions.sql) (PostgreSQL). Answers use cleaned, delivered orders. "Since launch" means orders on or after 28 Sep 2026 00:00 IST.
+Queries are in [`sql/zippto_12_questions.sql`](https://github.com/Shumaila-Hasan/Zippto-Night-Owl/blob/main/twelve_questions_(M3).sql) (PostgreSQL). Answers use cleaned, delivered orders. "Since launch" means orders on or after 28 Sep 2026 00:00 IST.
 
 ### Answer table
 
