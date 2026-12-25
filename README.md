@@ -276,3 +276,65 @@ Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -2
 **Could this result be wrong?** Eight weeks is short, so long-run habit is not ruled out. Seven metrics were tested, so a borderline result deserves caution (frequency and margin are far from borderline). The test covers the fee waiver only, not night delivery itself.
 
 ---
+
+## M5. Dashboard (Power BI)
+
+**Live link:** **[ADD DASHBOARD LINK]** · PDF export: [`dashboard/Zippto_dashboard.pdf`](dashboard/Zippto_dashboard.pdf) · Power BI file: `dashboard/Zippto_dashboard.pbix`
+
+### Pages
+
+| Page | Question it answers | What it shows |
+|---|---|---|
+| **1. Overview: Night vs Day** | Are night orders making money? | Orders, net GMV, AOV, margin per order, on-time %, refund rate, share of orders and repeat rate; margin per order by hour band; margin by city and hour band; night orders per week |
+| **2. Night Unit Economics** | Why do night orders lose money? | Night margin waterfall (₹113.71 revenue to -₹21.52 margin); night margin by city; orders per store per night against break-even |
+| **3. Free Delivery Experiment** | Did free delivery pay off? | Night orders per user (free vs control) and lift; night margin per user; weekly lift showing the novelty effect |
+| **4. Drill-through: unit economics by city and store** | Which stores and hours drive the result? | Orders, margin per order, on-time % and repeat rate by city, store and hour band |
+
+### Filters and drill-down
+
+- **Filters:** city, day/night, hour band, week and experiment group, on every page except the experiment page.
+- **Drill-down:** hour band to hour of day; date to week.
+- **Drill-through:** right-click a city on Page 1 or 2 and choose **Drill through** to open the store-level page.
+- **Experiment page:** its data is per user, so the hour band and week filters do not apply to it.
+
+### Screenshots
+
+![Overview](dashboard/screenshots/page1_overview.png)
+![Night unit economics](dashboard/screenshots/page2_unit_economics.png)
+![Free delivery experiment](dashboard/screenshots/page3_experiment.png)
+
+### Key figures shown (since launch)
+
+| Metric | Value |
+|---|---|
+| Orders | 173,726 |
+| Net GMV | ₹9.51 crore (95.12M) |
+| AOV (all orders) | ₹558.37 |
+| Margin per order: night / day | **-₹21.52 / ₹97.17** |
+| Share of orders that are night | 16.9% |
+| On-time %: night / day | 80.3% / 66.6% (against a 15-minute and a 10-minute promise) |
+| Refund rate: night / day | 2.72% / 1.81% |
+| Night repeat rate | 85.7% |
+
+### Key measures
+
+| Measure | Definition |
+|---|---|
+| `Orders` | Count of delivered orders |
+| `Net GMV` | GMV minus refunded GMV |
+| `AOV` | GMV ÷ orders |
+| `Margin per Order` | Contribution margin ÷ orders (net revenue − rider − packaging − night store cost) |
+| `On-time %` | Orders delivered within their own promised minutes ÷ orders |
+| `Refund Rate %` | Refunded GMV ÷ GMV |
+| `Night Orders per Store-Night` | Night orders ÷ (night stores × 56 nights) |
+| `Break-even Orders per Store-Night` | ₹2,300 ÷ margin per night order before store cost |
+| `Night Orders Lift %` | (free − control) ÷ control, in night orders per assigned user |
+
+### Insights from the dashboard
+
+- **Overview:** only the night band (00-03) is negative. All other hour bands earn ₹90 to ₹99 per order, and night is 16.9% of orders with a ₹100 smaller basket (₹475 vs ₹575).
+- **Unit economics:** night revenue is ₹25 lower per order, rider cost is ₹23 higher and the fixed store cost adds ₹70, which gives -₹21.52. Night stores average about 33 orders a night against about 47 needed.
+- **Cities:** Hyderabad (-₹52.14) and Gurugram (-₹50.65) get about half the volume they need. Bengaluru (-₹1.77) is close to break-even.
+- **Experiment:** free delivery lifted night orders per user by 14.9% but cut margin per user from ₹40.30 to ₹27.82, and the lift fell from 36.6% to about 0% by week 8.
+
+---
