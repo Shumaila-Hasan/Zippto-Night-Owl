@@ -41,3 +41,24 @@ zippto-night-owl-analysis/
 │   └── M7_AI_judgment.pdf
 
 ```
+
+## M1. Data quality
+
+Raw `orders.csv` has **340,249 rows**. Every issue, the rows it affected and the fix:
+
+| # | Issue | Rows affected | Fix | Count before → after |
+|---|---|---|---|---|
+| 1 | **UTC and IST timestamps mixed** (`legacy_pos` rows end in `Z`). This matters for a midnight window: an order at 23:00 UTC is 04:30 IST. | **102,224** | Added 5h 30m to UTC rows to get IST, then derived hour, night flag and launch flag from IST | Mixed → all IST |
+| 2 | **City spellings** (Bombay, Bangalore, BLR, Gurgaon, Hyd, trailing spaces, mixed case) | 13 spellings | Trimmed, lower-cased and mapped to 4 names | **13 → 4** cities |
+| 3 | **Duplicate order rows** (same `order_id`): 2,155 same-system pairs and 1,547 `app` + `legacy_pos` pairs. Copies agree on time, city, GMV, status and customer after the IST and city fixes. | **3,702** | Kept one row per `order_id` (the `app` copy) | 340,249 → **336,547** |
+| 4 | **Test orders** (`C_TEST_QA`, GMV = 1) | 900 (917 before de-duplication) | Removed | 336,547 → **335,647** |
+| 5 | **Refunds stored as negative rows** (`order_id` ends in `-R`) | 10,005 | Separated into a `refunds` table, linked to the original order, added as a positive `refund_amount` column (0 if none) | All 10,005 linked to a delivered order |
+| 6 | **Cancelled orders** (not delivered) | 8,661 | Excluded from analysis | 325,642 → **316,981** |
+
+**Row flow:** 340,249 raw → 336,547 after de-duplication → 335,647 after removing test orders → 325,642 after separating refund rows → **316,981 delivered orders**.
+
+**Checks after cleaning:** 0 duplicate order IDs, 0 test orders, 0 night orders before launch (a good sign that the IST conversion is correct), 0 missing rider costs. Total refunded GMV: ₹33,74,553.
+
+**Other tables:** `customers`, `stores`, `riders`, `experiment_assignment` and `cost_rider_by_hour` were checked for nulls, duplicates, key uniqueness and broken links. No issues found.
+
+---
