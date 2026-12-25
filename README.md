@@ -210,3 +210,69 @@ Queries are in [`sql/zippto_12_questions.sql`](sql/zippto_12_questions.sql) (Pos
 **Note on Q12:** the denominator is all assigned users, including people who never ordered at night.
 
 ---
+
+
+## M4. Experiment readout: free delivery vs control
+
+The free group had the ₹25 night delivery fee waived (night fee ₹0 against ₹25 for control). All outcomes are per assigned user, over 8 weeks since launch, with 95% confidence intervals from a bootstrap that resamples users (orders from the same user are not independent).
+
+### Randomisation check
+
+| Check | Result |
+|---|---|
+| Group sizes (free vs control) | 21,098 vs 20,902, sample-ratio p = **0.339** (balanced) |
+| City mix | p = **0.492** (balanced) |
+| Orders per user before launch | 3.41 vs 3.41, standardised difference -0.002 (balanced) |
+| Tenure | 253.6 vs 256.6 days, p = 0.009, standardised difference -0.026. A small imbalance, well below the 0.1 level of concern. Adjusting for it moves the effect from 0.0966 to 0.0968, so it does not change the result. |
+
+### Effect of free delivery
+
+| Metric | Free | Control | Difference (95% CI) | Significant? |
+|---|---|---|---|---|
+| **Night orders per assigned user** (frequency) | 0.747 | 0.650 | +0.097 (+14.9%, CI +10.1% to +19.9%) | **Yes** (p < 0.001) |
+| **Conversion** (1+ night order) | 21.5% | 21.2% | +0.35 pts (CI -0.40 to +1.12) | No (p = 0.38) |
+| Orders per converting user | 3.47 | 3.07 | +13% | Descriptive |
+| **Night AOV** | ₹475.54 | ₹474.54 | +₹0.99 (CI -₹4.17 to +₹6.30) | No |
+| Net revenue per night order | ₹102.26 | ₹126.99 | -₹24.73 | Yes |
+| **Margin per night order** (before store cost) | ₹37.26 | ₹61.99 | -₹24.73 (-39.9%) | Yes |
+| **Margin per assigned user** (before store cost) | ₹27.82 | ₹40.30 | **-₹12.48** (-31.0%, CI -34.2% to -27.6%) | **Yes** (p < 0.001) |
+| Day orders per assigned user (side effect) | 3.454 | 3.421 | +0.033 (CI -0.027 to +0.089) | No |
+
+Margin is compared before the fixed store cost, which does not depend on the group. The ₹24.73 revenue gap per night order is almost exactly the ₹25 fee the free group no longer pays.
+
+### Novelty effect: lift by week
+
+| Week | Free (orders per user) | Control | Lift | 95% CI |
+|---|---|---|---|---|
+| 1 | 0.1084 | 0.0794 | **+36.5%** | 26.6 to 47.1 |
+| 2 | 0.1003 | 0.0789 | +27.1% | 18.6 to 37.4 |
+| 3 | 0.0954 | 0.0851 | +12.1% | 4.0 to 20.5 |
+| 4 | 0.0904 | 0.0790 | +14.4% | 6.1 to 23.1 |
+| 5 | 0.0883 | 0.0801 | +10.2% | 2.5 to 18.4 |
+| 6 | 0.0917 | 0.0815 | +12.5% | 5.0 to 20.6 |
+| 7 | 0.0880 | 0.0819 | +7.4% | -0.2 to 15.6 |
+| 8 | 0.0842 | 0.0843 | **-0.1%** | -7.2 to 7.5 |
+
+Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -28 points has a 95% CI of -36.7 to -20.8. A user-week regression with standard errors clustered by user gives a significant downward trend in the effect (-0.0034 orders per user per week, p < 0.001).
+
+![Free-delivery lift by week](m4_novelty_chart.png)
+
+### What free delivery costs
+
+| Measure | Value |
+|---|---|
+| Margin before store cost per assigned user | ₹27.82 (free) vs ₹40.30 (control) |
+| Effect across the 21,098 free users over 8 weeks | about **-₹2.63 lakh** |
+| Margin per night order | ₹37.26 (free) vs ₹61.99 (control) |
+| Order lift needed to break even | about **+66%** (best week observed: +36.5%) |
+
+### Conclusions
+
+- **The test is valid:** the groups were balanced before launch.
+- **Free delivery raises frequency, not reach.** The extra orders come from users who already order at night, and the share of users who try night does not move.
+- **It loses money.** Margin per user falls 31%. Break-even would need about 66% more orders; the best week saw +36.5% and week 8 saw zero.
+- **The lift is a novelty effect** that has vanished by week 8, so the headline +14.9% overstates the steady state.
+
+**Could this result be wrong?** Eight weeks is short, so long-run habit is not ruled out. Seven metrics were tested, so a borderline result deserves caution (frequency and margin are far from borderline). The test covers the fee waiver only, not night delivery itself.
+
+---
