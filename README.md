@@ -72,7 +72,7 @@ Raw `orders.csv` has **340,249 rows**. Every issue, the rows it affected and the
 | Packaging | 7.00 | 7.00 | 0.00 |
 | Night store cost | 0.00 | 70.23 | +70.23 |
 | **Contribution margin** | **97.17** | **-21.52** | **-118.69** |
-| Orders | 144,383 | 29,343 |115040 |
+| Orders | 144,383 | 29,343 | |
 
 ### Margin per order by hour band
 
@@ -349,7 +349,7 @@ Night customers place the same number of day orders as everyone else. The experi
 
 ### 4-week night demand forecast
 
-A trend plus day-of-week model, tested by holding out the last 2 weeks (average error 4.4%, against 4.8% for a flat average).
+A trend plus day-of-week model, tested by holding out the last 2 weeks (average error 4.61%, against 5.09% for a flat average).
 
 | Week ending | Forecast night orders |
 |---|---|
