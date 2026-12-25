@@ -39,6 +39,5 @@ zippto-night-owl-analysis/
 ├── report/
 │   ├── M6_CFO_memo.pdf
 │   └── M7_AI_judgment.pdf
-├── requirements.txt
-└── .gitignore
+
 ```
