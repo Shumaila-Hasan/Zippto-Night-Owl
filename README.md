@@ -380,4 +380,4 @@ Eight weeks is a short history, and part of the decline reflects the free-delive
 
 ---
 
-Built with Python, PostgreSQL and Power BI. AI tools were used for planning, code drafts and explanations. See `report/M7_AI_judgment.pdf` for how the results were checked.
+Built with Python, PostgreSQL and Power BI.
