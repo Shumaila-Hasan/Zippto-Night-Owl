@@ -370,10 +370,10 @@ A trend plus day-of-week model, tested by holding out the last 2 weeks (average 
 
 | Week ending | Forecast night orders |
 |---|---|
-| 29 Nov | 3,439 |
-| 6 Dec | 3,388 |
-| 13 Dec | 3,337 |
-| 20 Dec | 3,286 |
+| 29 Nov | 3,436 |
+| 6 Dec | 3,384 |
+| 13 Dec | 3,332 |
+| 20 Dec | 3,281 |
 
 Eight weeks is a short history, and part of the decline reflects the free-delivery novelty fading, so the forecast should not be extended much further.
 
