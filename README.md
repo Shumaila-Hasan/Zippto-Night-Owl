@@ -279,8 +279,7 @@ Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -2
 
 ## M5. Dashboard (Power BI)
 
-**Live link:** **[ADD DASHBOARD LINK]** · PDF export: ![dashboard/Zippto_dashboard.pdf](https://github.com/Shumaila-Hasan/Zippto-Night-Owl/blob/main/Zippto_dashboard_M5.pdf)
-
+**Live link:** **[ADD DASHBOARD LINK]** 
   Get Interactive Report :
   https://app.powerbi.com/view?r=eyJrIjoiZmIzY2EwNWMtNWM4OC00NzQ4LWFkY2EtMWVmZDNkYzBkNjFmIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9
 
