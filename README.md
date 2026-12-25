@@ -1,6 +1,5 @@
 # Zippto Night Owl: are late-night orders making or losing money?
 
-Round 2 solo project, **Data Analyst (Gen AI) · Build**. Author: **Shumaila Hasan**.
 
 Zippto, a 10-minute grocery app, launched midnight-to-4 AM delivery in 4 cities 8 weeks ago and waived the delivery fee for a random half of users. The CFO thinks nights burn cash. Growth says nights build a habit. This repo settles it with data.
 
@@ -23,3 +22,23 @@ Zippto, a 10-minute grocery app, launched midnight-to-4 AM delivery in 4 cities 
 | M7 AI judgment | `report/M7_AI_judgment.pdf` · **[ADD LINK]** |
 | M1 + M4 notebook | `01_cleaning_and_experiment.ipynb` |
 | M2 + M3 SQL | `sql/` |
+
+
+## Repository structure
+
+```
+zippto-night-owl-analysis/
+├── README.md
+├── 01_cleaning_and_experiment.ipynb   # M1 data quality, M2 unit economics, M4 experiment, bonus
+├── sql/
+│   └── zippto_12_questions.sql        # M3: the 12 questions, one query each
+├── dashboard/
+│   ├── Zippto_dashboard.pbix
+│   ├── Zippto_dashboard.pdf
+│   └── screenshots/
+├── report/
+│   ├── M6_CFO_memo.pdf
+│   └── M7_AI_judgment.pdf
+├── requirements.txt
+└── .gitignore
+```
