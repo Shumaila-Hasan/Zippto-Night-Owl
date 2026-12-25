@@ -291,7 +291,7 @@ Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -2
 
 ![Overview](https://github.com/Shumaila-Hasan/Zippto-Night-Owl/blob/main/overview.png)
 ![Night unit economics](https://github.com/Shumaila-Hasan/Zippto-Night-Owl/blob/main/night%20unit%20economics.png)
-![Free delivery experiment](dashboard/screenshots/page3_experiment.png)
+![Free delivery experiment](https://github.com/Shumaila-Hasan/Zippto-Night-Owl/blob/main/experiment.png)
 
 ### Key figures shown (since launch)
 
