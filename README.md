@@ -338,3 +338,63 @@ Lift in weeks 1-2 averages +31.9% and in weeks 7-8 +3.7%. The change of about -2
 - **Experiment:** free delivery lifted night orders per user by 14.9% but cut margin per user from ₹40.30 to ₹27.82, and the lift fell from 36.6% to about 0% by week 8.
 
 ---
+
+## M6. CFO memo
+
+A one-page memo with the decision, three pieces of evidence and the risks: [`report/M6_CFO_memo.pdf`](report/M6_CFO_memo.pdf)
+
+**Decision:** end the free night-delivery offer now, keep night service running, and do not expand it until a night store can reach about 47 orders a night. Review Gurugram and Hyderabad first.
+
+## M7. AI judgment
+
+Where AI helped, how I checked it, and where it was wrong: [`report/M7_AI_judgment.pdf`](report/M7_AI_judgment.pdf)
+
+**Summary:** AI was used for planning, code drafts and explanations. Every result was re-counted from raw data and matched across pandas, SQL and Power BI. The clearest AI error was reading night on-time % as better service, when night orders actually promise 15 minutes against 10 for day, and night deliveries are slower.
+
+---
+
+## Bonus
+
+### Do night users order more during the day too? No.
+
+| Customers | Users | Orders before launch | Day orders since launch |
+|---|---|---|---|
+| Never ordered at night | 33,032 | 3.40 | 3.44 |
+| Ordered at night | 8,968 | 3.45 | 3.44 |
+
+Night customers place the same number of day orders as everyone else. The experiment agrees: free delivery changed day orders per user by +0.033 (CI -0.027 to +0.089, not significant). This compares two groups of people, so it shows that night ordering does not cannibalise day ordering but cannot prove cause on its own.
+
+### 4-week night demand forecast
+
+A trend plus day-of-week model, tested by holding out the last 2 weeks (average error 4.4%, against 4.8% for a flat average).
+
+| Week ending | Forecast night orders |
+|---|---|
+| 29 Nov | 3,439 |
+| 6 Dec | 3,388 |
+| 13 Dec | 3,337 |
+| 20 Dec | 3,286 |
+
+Eight weeks is a short history, and part of the decline reflects the free-delivery novelty fading, so the forecast should not be extended much further.
+
+---
+
+## Assumptions and limitations
+
+- **Refunds** are linked to the original order (by `order_id`), so a refund is counted in the order's day or night and its date. Margin follows the cost sheet and does not deduct refunds. If refunds also cost margin, night is between -₹24 and -₹34 per order, and the conclusion holds.
+- **Night store cost** is the fixed ₹2,300 × 16 stores × 56 nights. All 896 store-nights had orders, so including empty nights changed nothing.
+- **Night repeat rate** counts customers with 2 or more **night** orders. If "2 or more" meant any orders, it would be 97.97%, which says little.
+- **Duplicates:** the copies agreed on every compared field after the IST and city fixes, so one row per `order_id` was kept.
+- **Weeks** start on Monday. Launch (28 Sep 2026) is a Monday, so the weeks line up with the 8 experiment weeks.
+- **Promised time:** night orders promise 15 minutes and day orders promise 10, so on-time % is not comparable as a measure of service quality.
+- **Data window:** 56 nights, or 8 weeks of night data. Seasonality and long-run habits cannot be assessed.
+
+## Recommendation
+
+1. **End the free night-delivery offer this week.** It costs margin, and the lift has already faded.
+2. **Keep night service, but do not expand it.** Set a threshold of about 47 orders per store per night, and review the stores below it, starting with Gurugram and Hyderabad.
+3. **Test one change at a time** (for example, fewer night stores or shorter hours in one city) for 4 weeks, and re-measure margin per order.
+
+---
+
+Built with Python, PostgreSQL and Power BI. AI tools were used for planning, code drafts and explanations. See `report/M7_AI_judgment.pdf` for how the results were checked.
